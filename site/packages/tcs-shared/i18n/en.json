@@ -34,7 +34,7 @@
   },
   "states": {
     "loading": "Loading…",
-    "empty": "Nothing to show yet.",
+    "empty": "Nothing to show.",
     "error": "Something went wrong while loading.",
     "retry": "Try again",
     "noResults": "No results match this search."
@@ -87,13 +87,13 @@
     "title": "Instructors and staff",
     "description": "Instructors and staff of Tehran Climbing School.",
     "heading": "Instructors and staff",
-    "lead": "Instructor profiles will appear here when real information is available."
+    "lead": "Instructors and staff of the school."
   },
   "news": {
     "title": "News and events",
     "description": "News and events of Tehran Climbing School.",
     "heading": "News and events",
-    "lead": "News and events appear here when published."
+    "lead": "News and events of the school."
   },
   "library": {
     "title": "Handout library",
@@ -119,15 +119,17 @@
     "title": "Contact",
     "description": "Contact Tehran Climbing School.",
     "heading": "Contact us",
-    "lead": "The form validates in the browser and is not yet connected to a live delivery service.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
     "submit": "Submit",
-    "success": "Accepted locally.",
+    "success": "Message sent.",
     "emailError": "Enter a valid email.",
     "required": "This field is required.",
-    "emailExample": "name@example.com"
+    "emailExample": "name@example.com",
+    "sending": "Sending…",
+    "error": "Could not send the message.",
+    "retry": "Try again"
   },
   "values": {
     "nature": {

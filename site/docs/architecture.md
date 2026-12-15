@@ -31,3 +31,7 @@ Page views live in `src/views/*`; thin stubs under `src/pages/` select the local
 ## Library
 
 `scripts/sync-library.mjs` → `src/data/library.json` (+ fallback). Search UI: `LibraryExplorer.astro`.
+
+## Contact form
+
+Posts via FormSubmit AJAX to `me@kavehrs.com`. See [`contact-form.md`](./contact-form.md).
