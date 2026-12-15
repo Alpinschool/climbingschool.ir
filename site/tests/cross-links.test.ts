@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { locales } from "../packages/tcs-shared/locales";
 import {
+  contactFormEndpoint,
   hubCrossSiteUrls,
   hubUnitDeepLinks,
   siteOrigins,
@@ -20,6 +21,12 @@ import {
 const units: UnitId[] = ["alpine", "sport", "ski"];
 
 describe("shared site origins", () => {
+  it("exposes the public FormSubmit AJAX endpoint", () => {
+    expect(contactFormEndpoint).toBe(
+      "https://formsubmit.co/ajax/me@kavehrs.com",
+    );
+  });
+
   it("keeps domains out of translation catalogs", () => {
     for (const locale of locales) {
       const messages = getMessages(locale);

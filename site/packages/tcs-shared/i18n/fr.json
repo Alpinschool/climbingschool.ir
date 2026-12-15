@@ -34,7 +34,7 @@
   },
   "states": {
     "loading": "Chargement…",
-    "empty": "Rien à afficher pour le moment.",
+    "empty": "Rien à afficher.",
     "error": "Échec du chargement.",
     "retry": "Réessayer",
     "noResults": "Aucun résultat pour cette recherche."
@@ -87,13 +87,13 @@
     "title": "Encadrants et équipe",
     "description": "Encadrants et équipe de l’École de montagne de Téhéran.",
     "heading": "Encadrants et équipe",
-    "lead": "Les profils d’encadrants apparaîtront ici lorsque des informations réelles seront disponibles."
+    "lead": "Encadrants et équipe de l’école."
   },
   "news": {
     "title": "Actualités et événements",
     "description": "Actualités et événements de l’École de montagne de Téhéran.",
     "heading": "Actualités et événements",
-    "lead": "Les actualités apparaissent ici lorsqu’elles sont publiées."
+    "lead": "Actualités et événements de l’école."
   },
   "library": {
     "title": "Bibliothèque de fascicules",
@@ -119,15 +119,17 @@
     "title": "Contact",
     "description": "Contacter l’École de montagne de Téhéran.",
     "heading": "Nous contacter",
-    "lead": "Le formulaire valide côté navigateur et n’est pas encore relié à un envoi réel.",
     "name": "Nom",
     "email": "E-mail",
     "message": "Message",
     "submit": "Envoyer",
-    "success": "Accepté localement.",
+    "success": "Message envoyé.",
     "emailError": "Saisissez un e-mail valide.",
     "required": "Ce champ est obligatoire.",
-    "emailExample": "name@example.com"
+    "emailExample": "name@example.com",
+    "sending": "Envoi…",
+    "error": "Envoi impossible.",
+    "retry": "Réessayer"
   },
   "values": {
     "nature": {

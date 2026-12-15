@@ -11,6 +11,14 @@ export const siteOrigins = {
 /** Partner credit in the site footer (exact brand spelling). */
 export const partnerOrigin = "https://www.kavehrs.com" as const;
 
+/**
+ * Public FormSubmit AJAX endpoint for the mother-site contact form.
+ * No API secrets — FormSubmit activation is confirmed by the mailbox owner.
+ * Docs: site/docs/contact-form.md
+ */
+export const contactFormEndpoint =
+  "https://formsubmit.co/ajax/me@kavehrs.com" as const;
+
 export type SiteId = keyof typeof siteOrigins;
 export type UnitId = Exclude<SiteId, "mother">;
 

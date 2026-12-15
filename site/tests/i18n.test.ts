@@ -55,4 +55,15 @@ describe("translation catalogs", () => {
       expect((messages.footer as { rights?: string }).rights).toBeUndefined();
     }
   });
+
+  it("has contact send strings and no form-status disclaimer lead", () => {
+    for (const locale of locales) {
+      const messages = getMessages(locale);
+      expect((messages.contact as { lead?: string }).lead).toBeUndefined();
+      expect(messages.contact.sending.length).toBeGreaterThan(0);
+      expect(messages.contact.error.length).toBeGreaterThan(0);
+      expect(messages.contact.retry.length).toBeGreaterThan(0);
+      expect(messages.contact.success.toLowerCase()).not.toMatch(/local|محلی|محلي/);
+    }
+  });
 });

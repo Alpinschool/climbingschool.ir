@@ -1,11 +1,22 @@
 ---
 import type { Messages } from "../lib/i18n";
+import { contactFormEndpoint } from "../lib/sites";
+
 interface Props {
   t: Messages;
 }
 const { t } = Astro.props;
 ---
 <form class="contact-form" data-contact-form novalidate>
+  <!-- Honeypot: leave empty. FormSubmit ignores submissions when _honey is filled. -->
+  <label class="hp" aria-hidden="true">
+    <span>Company</span>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" />
+  </label>
+  <input type="hidden" name="_subject" value="climbingschool.ir contact" />
+  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="_captcha" value="false" />
+
   <label>
     {t.contact.name}
     <input name="name" required autocomplete="name" />
@@ -21,36 +32,163 @@ const { t } = Astro.props;
     <textarea name="message" rows="5" required></textarea>
     <p class="form-error" data-error-for="message" hidden>{t.contact.required}</p>
   </label>
-  <button class="tcs-btn tcs-btn-primary" type="submit">{t.contact.submit}</button>
-  <p class="form-success" data-success hidden>{t.contact.success}</p>
+
+  <div class="actions">
+    <button class="tcs-btn tcs-btn-primary" type="submit" data-submit>
+      {t.contact.submit}
+    </button>
+    <button class="tcs-btn tcs-btn-ghost" type="button" data-retry hidden>
+      {t.contact.retry}
+    </button>
+  </div>
+
+  <p class="form-status" data-status="sending" hidden>{t.contact.sending}</p>
+  <p class="form-success" data-status="success" hidden>{t.contact.success}</p>
+  <p class="form-error-banner" data-status="error" hidden>{t.contact.error}</p>
 </form>
 
-<script>
+<script define:vars={{ endpoint: contactFormEndpoint }}>
   const form = document.querySelector("[data-contact-form]");
-  form?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!(form instanceof HTMLFormElement)) return;
-    const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const message = String(data.get("message") || "").trim();
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (form instanceof HTMLFormElement) {
+    const submitBtn = form.querySelector("[data-submit]");
+    const retryBtn = form.querySelector("[data-retry]");
+    const status = {
+      sending: form.querySelector('[data-status="sending"]'),
+      success: form.querySelector('[data-status="success"]'),
+      error: form.querySelector('[data-status="error"]'),
+    };
 
-    const setError = (field, show) => {
+    const setHidden = (el, hidden) => {
+      el?.toggleAttribute("hidden", hidden);
+    };
+
+    const showStatus = (key) => {
+      for (const [name, el] of Object.entries(status)) {
+        setHidden(el, name !== key);
+      }
+    };
+
+    const clearStatus = () => {
+      for (const el of Object.values(status)) setHidden(el, true);
+      setHidden(retryBtn, true);
+    };
+
+    const setFieldError = (field, show) => {
       const el = form.querySelector(`[data-error-for="${field}"]`);
       el?.toggleAttribute("hidden", !show);
     };
 
-    setError("name", !name);
-    setError("email", !emailOk);
-    setError("message", !message);
+    const validate = () => {
+      const data = new FormData(form);
+      const name = String(data.get("name") || "").trim();
+      const email = String(data.get("email") || "").trim();
+      const message = String(data.get("message") || "").trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      setFieldError("name", !name);
+      setFieldError("email", !emailOk);
+      setFieldError("message", !message);
+      return Boolean(name && emailOk && message);
+    };
 
-    const success = form.querySelector("[data-success]");
-    if (!name || !emailOk || !message) {
-      success?.setAttribute("hidden", "");
-      return;
-    }
-    success?.removeAttribute("hidden");
-    form.reset();
-  });
+    const send = async () => {
+      clearStatus();
+      if (!validate()) return;
+
+      const data = new FormData(form);
+      // Honeypot filled → pretend success (bots) without hitting the endpoint.
+      if (String(data.get("_honey") || "").trim()) {
+        showStatus("success");
+        form.reset();
+        return;
+      }
+
+      submitBtn?.setAttribute("disabled", "true");
+      showStatus("sending");
+
+      const payload = {
+        name: String(data.get("name") || "").trim(),
+        email: String(data.get("email") || "").trim(),
+        message: String(data.get("message") || "").trim(),
+        _subject: String(data.get("_subject") || "climbingschool.ir contact"),
+        _template: "table",
+        _captcha: "false",
+        _replyto: String(data.get("email") || "").trim(),
+      };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        showStatus("success");
+        form.reset();
+        setHidden(retryBtn, true);
+      } catch {
+        showStatus("error");
+        setHidden(retryBtn, false);
+      } finally {
+        submitBtn?.removeAttribute("disabled");
+      }
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      void send();
+    });
+    retryBtn?.addEventListener("click", () => {
+      void send();
+    });
+  }
 </script>
+
+<style>
+  .hp {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .form-status,
+  .form-success,
+  .form-error-banner {
+    margin: 0.75rem 0 0;
+    font-weight: 600;
+  }
+  .form-success {
+    color: var(--tcs-fir);
+  }
+  .form-error-banner {
+    color: #9b2c2c;
+  }
+  .form-error {
+    color: #9b2c2c;
+    font-size: 0.85rem;
+    margin: 0.25rem 0 0;
+  }
+  .contact-form label {
+    display: grid;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    font: inherit;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--tcs-border);
+    border-radius: var(--tcs-radius-sm);
+    background: white;
+  }
+</style>
