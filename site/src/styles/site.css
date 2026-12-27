@@ -49,7 +49,13 @@
   line-height: 1.05;
   letter-spacing: -0.03em;
   max-width: 12ch;
+  overflow-wrap: break-word;
   animation: rise 0.9s var(--tcs-ease) both;
+}
+
+/* 12ch is narrower than "Bergsteigerschule", which would then break mid-word. */
+html[lang="de"] .hero h1 {
+  max-width: 10em;
 }
 
 html[lang="fa"] .hero h1,
@@ -85,6 +91,18 @@ html[lang="ar"] .hero h1 {
   font-family: var(--tcs-font-latin-display);
   font-size: clamp(1.9rem, 4vw, 3rem);
   line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+/* Fits long compounds ("Bergsteigerschule", "Bildungsprogramme") on one line down to 320px. */
+@media (max-width: 30rem) {
+  html[lang="de"] .hero h1 {
+    font-size: min(2.4rem, 9.6vw);
+  }
+
+  html[lang="de"] .page-hero h1 {
+    font-size: min(1.9rem, 7.9vw);
+  }
 }
 
 html[lang="fa"] .page-hero h1,
