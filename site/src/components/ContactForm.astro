@@ -147,13 +147,19 @@ const { t } = Astro.props;
 </script>
 
 <style>
+  .contact-form {
+    position: relative;
+  }
   .hp {
+    /* Clipped in place: a negative left offset widens the page in RTL. */
     position: absolute;
-    left: -10000px;
-    top: auto;
+    inset-inline-start: 0;
     width: 1px;
     height: 1px;
+    margin: 0;
     overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .actions {
     display: flex;
