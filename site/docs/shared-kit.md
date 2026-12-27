@@ -46,7 +46,13 @@ Keep CSS custom property prefix `--tcs-` stable so unit themes can override acce
 | `--tcs-ice` | glacier blue | cooler for alpine, warmer for sport |
 | `--tcs-rope` | tan accent | sparingly for accents |
 
-Fonts: Estedad (FA/AR) ships under `public/fonts/estedad/`. Latin pair: Syne (display) + Figtree (UI).
+Fonts:
+
+- FA/AR headings: Estedad, `public/fonts/estedad/Estedad-Variable.woff2` (`--tcs-font-fa-display`)
+- FA/AR body and UI: Vazirmatn, `public/fonts/vazirmatn/Vazirmatn-Variable.woff2` (`--tcs-font-fa`)
+- Both are variable (`wght` 100–900), self-hosted and under the SIL Open Font License; each folder carries its `OFL.txt`.
+- FA/AR pages preload both files and load no third-party fonts. Never add letter-spacing to FA/AR text.
+- Latin pair: Syne (display) + Figtree (UI), loaded on LTR pages only.
 
 ## Library sync (mother only, optional pattern)
 
