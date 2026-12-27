@@ -48,9 +48,9 @@ Keep CSS custom property prefix `--tcs-` stable so unit themes can override acce
 
 Fonts:
 
-- FA/AR headings: Estedad, `public/fonts/estedad/Estedad-Variable.woff2` (`--tcs-font-fa-display`)
+- FA/AR headings: Lalezar, `public/fonts/lalezar/Lalezar-Regular.woff2` (`--tcs-font-fa-display`). It has a single weight, so headings use `font-weight: 400`. The file is Google Fonts v1.004 with an empty U+200C (ZWNJ) glyph added.
 - FA/AR body and UI: Vazirmatn, `public/fonts/vazirmatn/Vazirmatn-Variable.woff2` (`--tcs-font-fa`)
-- Both are variable (`wght` 100–900), self-hosted and under the SIL Open Font License; each folder carries its `OFL.txt`.
+- Vazirmatn is variable (`wght` 100–900). Both are self-hosted and under the SIL Open Font License; each folder carries its `OFL.txt`.
 - FA/AR pages preload both files and load no third-party fonts. Never add letter-spacing to FA/AR text.
 - Latin pair: Syne (display) + Figtree (UI), loaded on LTR pages only.
 

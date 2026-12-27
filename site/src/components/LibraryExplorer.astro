@@ -125,6 +125,13 @@ const initialError = manifest.sync_status === "empty";
     margin: 0;
     font-size: 1.05rem;
   }
+  /* Catalogue titles are long and small, which is too dense in the display face. */
+  :global(html[lang="fa"]) .library-item h3,
+  :global(html[lang="ar"]) .library-item h3 {
+    font-family: var(--tcs-font-fa);
+    font-weight: 700;
+    line-height: 1.7;
+  }
 </style>
 
 <script define:vars={{ countTemplate: t.library.count }}>
